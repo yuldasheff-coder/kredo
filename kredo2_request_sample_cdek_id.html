@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Запросить образец ЛКМ через СДЭК ID | Кредо-2</title>
+  <meta name="description" content="Форма заявки на образец ЛКМ Кредо-2 с доставкой через СДЭК и возможностью получения по CDEK ID." />
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --card: #ffffff;
+      --text: #1f2933;
+      --muted: #667085;
+      --border: #d0d5dd;
+      --accent: #b7472a;
+      --accent-dark: #8f321d;
+      --soft: #fff4e8;
+      --success: #ecfdf3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #f4f5f7 0%, #ffffff 100%);
+      color: var(--text);
+    }
+    .kredo-sample-page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 18px 48px;
+    }
+    .kredo-hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 26px;
+      align-items: stretch;
+      margin-bottom: 24px;
+    }
+    .kredo-hero-card,
+    .kredo-info-card,
+    .kredo-form-card {
+      background: var(--card);
+      border: 1px solid rgba(208, 213, 221, 0.75);
+      border-radius: 22px;
+      box-shadow: 0 18px 45px rgba(16, 24, 40, 0.08);
+    }
+    .kredo-hero-card {
+      padding: 34px;
+      position: relative;
+      overflow: hidden;
+    }
+    .kredo-hero-card::after {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      right: -90px;
+      top: -80px;
+      border-radius: 50%;
+      background: rgba(183, 71, 42, 0.09);
+    }
+    .kredo-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--accent-dark);
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .kredo-hero h1 {
+      font-size: 38px;
+      line-height: 1.08;
+      margin: 0 0 14px;
+      letter-spacing: -0.02em;
+    }
+    .kredo-hero p {
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--muted);
+      margin: 0;
+      max-width: 760px;
+    }
+    .kredo-benefits {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .kredo-benefit {
+      border: 1px solid rgba(208, 213, 221, 0.8);
+      border-radius: 15px;
+      padding: 13px;
+      background: #fff;
+      font-size: 14px;
+      line-height: 1.35;
+    }
+    .kredo-benefit strong {
+      display: block;
+      margin-bottom: 4px;
+      color: #111827;
+    }
+    .kredo-info-card {
+      padding: 24px;
+      background: #1f2933;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 100%;
+    }
+    .kredo-info-card h2 {
+      margin: 0 0 12px;
+      font-size: 22px;
+    }
+    .kredo-info-card p {
+      margin: 0 0 16px;
+      color: rgba(255,255,255,0.82);
+      line-height: 1.5;
+      font-size: 15px;
+    }
+    .kredo-steps {
+      display: grid;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .kredo-step {
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 10px;
+      align-items: start;
+      color: rgba(255,255,255,0.92);
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    .kredo-step span {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+    .kredo-form-card { padding: 30px; }
+    .kredo-form-head {
+      display: flex;
+      gap: 16px;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 24px;
+    }
+    .kredo-form-head h2 {
+      margin: 0 0 8px;
+      font-size: 28px;
+    }
+    .kredo-form-head p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .kredo-badge {
+      background: var(--success);
+      color: #027a48;
+      border: 1px solid #abefc6;
+      border-radius: 999px;
+      padding: 9px 13px;
+      font-weight: 700;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    .kredo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .kredo-field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .kredo-field.full { grid-column: 1 / -1; }
+    label {
+      font-weight: 700;
+      font-size: 14px;
+      color: #344054;
+    }
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 13px;
+      font-size: 15px;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+      transition: 0.18s border, 0.18s box-shadow;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(183, 71, 42, 0.12);
+    }
+    textarea {
+      resize: vertical;
+      min-height: 96px;
+    }
+    .kredo-note {
+      margin: 22px 0;
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--soft);
+      color: #713b12;
+      line-height: 1.5;
+      border: 1px solid #fed7aa;
+      font-size: 14px;
+    }
+    .kredo-checkbox {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 14px;
+      line-height: 1.45;
+      color: #475467;
+      margin-top: 14px;
+    }
+    .kredo-checkbox input {
+      width: auto;
+      margin-top: 3px;
+      accent-color: var(--accent);
+    }
+    .kredo-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 24px;
+    }
+    .kredo-btn {
+      border: 0;
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.18s transform, 0.18s background, 0.18s border;
+    }
+    .kredo-btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .kredo-btn-primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+    .kredo-btn-secondary {
+      background: #fff;
+      color: #1f2933;
+      border: 1px solid var(--border);
+    }
+    .kredo-btn-secondary:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .kredo-small {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+      margin-top: 12px;
+    }
+    .kredo-summary {
+      display: none;
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 16px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      line-height: 1.5;
+      font-size: 14px;
+      white-space: pre-wrap;
+    }
+    @media (max-width: 860px) {
+      .kredo-hero, .kredo-grid {
+        grid-template-columns: 1fr;
+      }
+      .kredo-hero h1 { font-size: 30px; }
+      .kredo-benefits { grid-template-columns: 1fr; }
+      .kredo-form-head { flex-direction: column; }
+      .kredo-badge { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <main class="kredo-sample-page">
+    <section class="kredo-hero">
+      <div class="kredo-hero-card">
+        <div class="kredo-tag">Образцы ЛКМ · доставка СДЭК</div>
+        <h1>Запросить образец через СДЭК ID</h1>
+        <p>
+          Заполните заявку на образец грунтовки, эмали или грунт-эмали «Кредо-2».
+          Менеджер проверит допустимость перевозки выбранного материала, уточнит упаковку,
+          рассчитает доставку СДЭК и подтвердит возможность получения через CDEK ID.
+        </p>
+
+        <div class="kredo-benefits">
+          <div class="kredo-benefit">
+            <strong>Для тестовой окраски</strong>
+            Образец для проверки адгезии, цвета, сушки и совместимости с технологией.
+          </div>
+          <div class="kredo-benefit">
+            <strong>ПВЗ или курьер</strong>
+            Возможность выбрать удобный пункт выдачи СДЭК или адресную доставку.
+          </div>
+          <div class="kredo-benefit">
+            <strong>Получение по CDEK ID</strong>
+            Если сервис подключен у получателя, заказ можно получить по коду.
+          </div>
+          <div class="kredo-benefit">
+            <strong>Подбор под производство</strong>
+            Подберем ЛКМ по изделию, металлу, цвету RAL и условиям эксплуатации.
+          </div>
+        </div>
+      </div>
+
+      <aside class="kredo-info-card">
+        <div>
+          <h2>Как это работает</h2>
+          <p>Заявка не является автоматической отгрузкой. Для ЛКМ требуется проверка состава, тары и правил перевозки.</p>
+          <div class="kredo-steps">
+            <div class="kredo-step"><span>1</span><div>Вы заполняете форму и указываете продукт, цвет, город и формат получения.</div></div>
+            <div class="kredo-step"><span>2</span><div>Менеджер проверяет возможность перевозки образца через СДЭК.</div></div>
+            <div class="kredo-step"><span>3</span><div>После подтверждения отправляем счет и согласовываем ПВЗ/курьера.</div></div>
+            <div class="kredo-step"><span>4</span><div>После отправки вы получаете трек-номер СДЭК.</div></div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="kredo-form-card">
+      <div class="kredo-form-head">
+        <div>
+          <h2>Заявка на образец ЛКМ</h2>
+          <p>Поля со звездочкой обязательны. После отправки откроется письмо на e-mail «Кредо-2» с заполненными данными.</p>
+        </div>
+        <div class="kredo-badge">Получение через CDEK ID — по подтверждению</div>
+      </div>
+
+      <form id="sampleForm">
+        <div class="kredo-grid">
+          <div class="kredo-field">
+            <label for="company">Компания / ИП *</label>
+            <input id="company" name="company" type="text" required placeholder="Например: ООО «Металлстрой»">
+          </div>
+
+          <div class="kredo-field">
+            <label for="contact">Контактное лицо *</label>
+            <input id="contact" name="contact" type="text" required placeholder="ФИО">
+          </div>
+
+          <div class="kredo-field">
+            <label for="phone">Телефон / MAX *</label>
+            <input id="phone" name="phone" type="tel" required placeholder="+7 ___ ___-__-__">
+          </div>
+
+          <div class="kredo-field">
+            <label for="email">E-mail *</label>
+            <input id="email" name="email" type="email" required placeholder="name@company.ru">
+          </div>
+
+          <div class="kredo-field">
+            <label for="inn">ИНН</label>
+            <input id="inn" name="inn" type="text" placeholder="Для счета, если нужен">
+          </div>
+
+          <div class="kredo-field">
+            <label for="product">Какой образец нужен *</label>
+            <select id="product" name="product" required>
+              <option value="">Выберите продукт</option>
+              <option>Грунтовка ГФ-021 «Быстросохнущая»</option>
+              <option>Грунтовка ГФ-021 «Стандарт»</option>
+              <option>Грунтовка ФЛ-03К ГОСТ 9109-81</option>
+              <option>Эмаль ПФ-115 «Быстросохнущая» RAL</option>
+              <option>Грунт-эмаль «Кредо Антикор» RAL</option>
+              <option>Иной ЛКМ / спецэмаль по ТЗ</option>
+            </select>
+          </div>
+
+          <div class="kredo-field">
+            <label for="sampleSize">Объем образца *</label>
+            <select id="sampleSize" name="sampleSize" required>
+              <option value="">Выберите объем</option>
+              <option>0,5 кг</option>
+              <option>1 кг</option>
+              <option>2 кг</option>
+              <option>5 кг</option>
+              <option>Другое — указать в комментарии</option>
+            </select>
+          </div>
+
+          <div class="kredo-field">
+            <label for="ral">Цвет / RAL</label>
+            <input id="ral" name="ral" type="text" placeholder="Например: RAL 7035, красно-коричневый, серый">
+          </div>
+
+          <div class="kredo-field">
+            <label for="application">Тип изделия</label>
+            <select id="application" name="application">
+              <option>Металлоконструкции</option>
+              <option>Промышленная арматура</option>
+              <option>Заборы / ворота / ограждения</option>
+              <option>Металлоизделия по чертежам</option>
+              <option>Рамы / опоры / закладные</option>
+              <option>Другое</option>
+            </select>
+          </div>
+
+          <div class="kredo-field">
+            <label for="surface">Поверхность / подготовка</label>
+            <select id="surface" name="surface">
+              <option>Черный металл, механическая очистка</option>
+              <option>Черный металл, дробеструйная обработка</option>
+              <option>Ранее окрашенная поверхность</option>
+              <option>Оцинкованная поверхность</option>
+              <option>Нужна консультация</option>
+            </select>
+          </div>
+
+          <div class="kredo-field">
+            <label for="city">Город получения *</label>
+            <input id="city" name="city" type="text" required placeholder="Например: Москва, Казань, Екатеринбург">
+          </div>
+
+          <div class="kredo-field">
+            <label for="deliveryType">Способ доставки *</label>
+            <select id="deliveryType" name="deliveryType" required>
+              <option>СДЭК до пункта выдачи</option>
+              <option>СДЭК курьером до адреса</option>
+              <option>Самовывоз / обсудить с менеджером</option>
+            </select>
+          </div>
+
+          <div class="kredo-field">
+            <label for="pvz">Желаемый ПВЗ СДЭК / адрес</label>
+            <input id="pvz" name="pvz" type="text" placeholder="Адрес ПВЗ, код ПВЗ или адрес доставки">
+          </div>
+
+          <div class="kredo-field">
+            <label for="cdekId">CDEK ID</label>
+            <select id="cdekId" name="cdekId">
+              <option>Хочу получить через CDEK ID</option>
+              <option>CDEK ID уже подключен</option>
+              <option>Нужно получить по документу</option>
+              <option>Не знаю / уточнить у менеджера</option>
+            </select>
+          </div>
+
+          <div class="kredo-field full">
+            <label for="comment">Комментарий / задача тестирования</label>
+            <textarea id="comment" name="comment" placeholder="Например: нужен тест на скорость высыхания для окраски балок перед отгрузкой; условия эксплуатации — улица; нанесение — краскопульт."></textarea>
+          </div>
+        </div>
+
+        <div class="kredo-note">
+          <strong>Важно:</strong> лакокрасочные материалы могут иметь ограничения по перевозке.
+          Заявка на доставку через СДЭК и получение по CDEK ID является предварительной.
+          Отправка образца выполняется только после проверки состава, упаковки, паспорта безопасности и допустимости перевозки.
+        </div>
+
+        <label class="kredo-checkbox">
+          <input id="confirm" type="checkbox" required>
+          <span>Подтверждаю, что понимаю: расчет и возможность доставки ЛКМ через СДЭК требуют подтверждения менеджером.</span>
+        </label>
+
+        <label class="kredo-checkbox">
+          <input id="privacy" type="checkbox" required>
+          <span>Согласен на обработку данных для подготовки предложения, счета и организации доставки образца.</span>
+        </label>
+
+        <div class="kredo-actions">
+          <button type="submit" class="kredo-btn kredo-btn-primary">Запросить образец через СДЭК ID</button>
+          <button type="button" id="copyBtn" class="kredo-btn kredo-btn-secondary">Скопировать заявку</button>
+          <a class="kredo-btn kredo-btn-secondary" href="tel:+79109454921">Позвонить</a>
+        </div>
+
+        <div class="kredo-small">
+          Получатель заявки: <strong>kredo-2@list.ru</strong>. При отправке формы откроется почтовая программа с уже заполненным письмом.
+        </div>
+
+        <div id="summary" class="kredo-summary"></div>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById('sampleForm');
+    const summary = document.getElementById('summary');
+    const copyBtn = document.getElementById('copyBtn');
+
+    function getValue(id) {
+      const el = document.getElementById(id);
+      return el ? el.value.trim() : '';
+    }
+
+    function buildRequestText() {
+      return [
+        'ЗАЯВКА НА ОБРАЗЕЦ ЛКМ ЧЕРЕЗ СДЭК ID',
+        '',
+        'Компания / ИП: ' + getValue('company'),
+        'Контактное лицо: ' + getValue('contact'),
+        'Телефон / MAX: ' + getValue('phone'),
+        'E-mail: ' + getValue('email'),
+        'ИНН: ' + (getValue('inn') || 'не указан'),
+        '',
+        'Продукт: ' + getValue('product'),
+        'Объем образца: ' + getValue('sampleSize'),
+        'Цвет / RAL: ' + (getValue('ral') || 'не указан'),
+        'Тип изделия: ' + getValue('application'),
+        'Поверхность / подготовка: ' + getValue('surface'),
+        '',
+        'Город получения: ' + getValue('city'),
+        'Способ доставки: ' + getValue('deliveryType'),
+        'Желаемый ПВЗ / адрес: ' + (getValue('pvz') || 'не указан'),
+        'CDEK ID: ' + getValue('cdekId'),
+        '',
+        'Комментарий / задача тестирования:',
+        getValue('comment') || 'не указан',
+        '',
+        'Комментарий для менеджера:',
+        'Просим проверить допустимость перевозки выбранного ЛКМ через СДЭК, возможность получения через CDEK ID, стоимость доставки и сроки отправки образца.'
+      ].join('\n');
+    }
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const text = buildRequestText();
+      summary.style.display = 'block';
+      summary.textContent = text;
+
+      const subject = encodeURIComponent('Заявка на образец ЛКМ через СДЭК ID');
+      const body = encodeURIComponent(text);
+
+      window.location.href = 'mailto:kredo-2@list.ru?subject=' + subject + '&body=' + body;
+    });
+
+    copyBtn.addEventListener('click', async function() {
+      const text = buildRequestText();
+      summary.style.display = 'block';
+      summary.textContent = text;
+
+      try {
+        await navigator.clipboard.writeText(text);
+        copyBtn.textContent = 'Заявка скопирована';
+        setTimeout(() => copyBtn.textContent = 'Скопировать заявку', 2000);
+      } catch (e) {
+        alert('Не удалось скопировать автоматически. Выделите текст заявки внизу и скопируйте вручную.');
+      }
+    });
+  </script>
+</body>
+</html>
