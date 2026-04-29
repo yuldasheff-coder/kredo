@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Опросный лист для заказа ЛКМ | Кредо-2</title>
+  <style>
+    :root {
+      --bg: #f4f1ec;
+      --card: #ffffff;
+      --text: #222222;
+      --muted: #666666;
+      --accent: #b35a2a;
+      --accent-dark: #8f461f;
+      --line: #e7dfd4;
+      --input: #fffdf6;
+      --warn: #fff4e5;
+      --ok: #eef7ee;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .kredo-form-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 34px 18px;
+    }
+    .kredo-form-card {
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    .kredo-form-hero {
+      padding: 30px;
+      background: linear-gradient(135deg, #fffdf8 0%, #f2e7d9 100%);
+      border-bottom: 1px solid var(--line);
+    }
+    .kredo-form-hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(26px, 3vw, 40px);
+      line-height: 1.15;
+    }
+    .kredo-form-hero p {
+      margin: 0;
+      max-width: 880px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+    .kredo-benefits {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .kredo-benefit {
+      background: rgba(255,255,255,0.82);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    form {
+      padding: 28px;
+    }
+    .section-title {
+      margin: 26px 0 14px;
+      padding: 12px 14px;
+      background: #f7f2ea;
+      border-left: 5px solid var(--accent);
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 18px;
+    }
+    .section-title:first-of-type { margin-top: 0; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .field.full { grid-column: 1 / -1; }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .required::after {
+      content: " *";
+      color: var(--accent);
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 13px;
+      border: 1px solid #d7cabb;
+      border-radius: 10px;
+      background: var(--input);
+      font: inherit;
+      color: var(--text);
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(179,90,42,0.14);
+    }
+    textarea { min-height: 104px; resize: vertical; }
+    .hint {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .check {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px;
+      background: #fff;
+      font-weight: 500;
+    }
+    .check input { width: auto; margin-top: 2px; }
+    .note {
+      margin: 20px 0;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--warn);
+      border: 1px solid #eed7bb;
+      color: #59402a;
+      font-size: 14px;
+    }
+    .summary {
+      display: none;
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--ok);
+      border: 1px solid #cee6ce;
+      white-space: pre-wrap;
+      font-size: 14px;
+    }
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+    button, .btn-link {
+      appearance: none;
+      border: none;
+      border-radius: 10px;
+      padding: 13px 18px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+    }
+    button.primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    button.primary:hover { background: var(--accent-dark); }
+    button.secondary, .btn-link {
+      background: #222;
+      color: #fff;
+    }
+    .privacy {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .privacy input { width: auto; margin-top: 2px; }
+    .hidden { display: none !important; }
+    @media (max-width: 860px) {
+      .kredo-benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid { grid-template-columns: 1fr; }
+      .checkbox-grid { grid-template-columns: 1fr; }
+      form, .kredo-form-hero { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="kredo-form-wrap">
+    <div class="kredo-form-card">
+      <div class="kredo-form-hero">
+        <h1>Опросный лист для заказа ЛКМ</h1>
+        <p>Заполните параметры изделия, условия эксплуатации, цвет, объем и способ доставки. Менеджер ООО «Кредо-2» подберет грунтовку, эмаль или грунт-эмаль под ваш производственный цикл.</p>
+        <div class="kredo-benefits">
+          <div class="kredo-benefit">Быстрое высыхание</div>
+          <div class="kredo-benefit">Цвета по RAL</div>
+          <div class="kredo-benefit">Защита металла</div>
+          <div class="kredo-benefit">Подбор под ТЗ</div>
+          <div class="kredo-benefit">Доставка малых партий</div>
+        </div>
+      </div>
+
+      <form id="lkmOrderForm">
+        <input type="hidden" name="source" value="site_lkm_questionnaire" />
+
+        <div class="section-title">1. Контакты заказчика</div>
+        <div class="grid">
+          <div class="field">
+            <label class="required" for="company">Название компании</label>
+            <input id="company" name="company" type="text" required placeholder="ООО / ИП / название производства" />
+          </div>
+          <div class="field">
+            <label for="inn">ИНН / КПП</label>
+            <input id="inn" name="inn" type="text" placeholder="Для счета, УПД и договора" />
+          </div>
+          <div class="field">
+            <label class="required" for="contact_name">Контактное лицо</label>
+            <input id="contact_name" name="contact_name" type="text" required placeholder="ФИО" />
+          </div>
+          <div class="field">
+            <label class="required" for="phone">Телефон / MAX</label>
+            <input id="phone" name="phone" type="tel" required placeholder="+7..." />
+          </div>
+          <div class="field">
+            <label class="required" for="email">E-mail</label>
+            <input id="email" name="email" type="email" required placeholder="name@company.ru" />
+          </div>
+          <div class="field">
+            <label class="required" for="region">Город / регион доставки</label>
+            <input id="region" name="region" type="text" required placeholder="Москва, Казань, Екатеринбург..." />
+          </div>
+        </div>
+
+        <div class="section-title">2. Производство и окрашиваемые изделия</div>
+        <div class="grid">
+          <div class="field">
+            <label class="required" for="segment">Сегмент заказчика</label>
+            <select id="segment" name="segment" required>
+              <option value="">Выберите сегмент</option>
+              <option>ЗМК / металлоконструкции</option>
+              <option>Промышленная арматура / оборудование</option>
+              <option>Заборы / ворота / ограждения</option>
+              <option>Металлообработка / изделия по чертежам</option>
+              <option>Подрядчик / монтажная организация</option>
+              <option>Другое</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="required" for="metal_type">Материал изделия</label>
+            <select id="metal_type" name="metal_type" required>
+              <option value="">Выберите материал</option>
+              <option>Углеродистая сталь</option>
+              <option>Оцинкованная сталь</option>
+              <option>Нержавеющая сталь</option>
+              <option>Чугун</option>
+              <option>Другое</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label class="required" for="products_to_paint">Какие изделия окрашиваются</label>
+            <textarea id="products_to_paint" name="products_to_paint" required placeholder="Например: балки, фермы, колонны, корпуса арматуры, ограждения, ворота, рамы, закладные детали"></textarea>
+          </div>
+          <div class="field">
+            <label class="required" for="surface_preparation">Подготовка поверхности</label>
+            <select id="surface_preparation" name="surface_preparation" required>
+              <option value="">Выберите вариант</option>
+              <option>Дробеструй / пескоструй</option>
+              <option>Механическая очистка</option>
+              <option>Обезжиривание</option>
+              <option>Без подготовки</option>
+              <option>Другое / указано в комментарии</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="required" for="environment">Условия эксплуатации</label>
+            <select id="environment" name="environment" required>
+              <option value="">Выберите условия</option>
+              <option>Внутри помещения</option>
+              <option>Улица / атмосферное воздействие</option>
+              <option>Влажная среда</option>
+              <option>Промышленная атмосфера</option>
+              <option>Хранение на монтажной площадке</option>
+              <option>Другое</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="section-title">3. Подбор продукта</div>
+        <div class="grid">
+          <div class="field">
+            <label class="required" for="preferred_product">Предпочтительный ЛКМ</label>
+            <select id="preferred_product" name="preferred_product" required>
+              <option>Подбор менеджером</option>
+              <option>ГФ-021 «Быстросохнущая»</option>
+              <option>ГФ-021 «Стандарт»</option>
+              <option>ФЛ-03К ГОСТ 9109-81</option>
+              <option>ПФ-115 «Быстросохнущая» RAL</option>
+              <option>Грунт-эмаль «Кредо Антикор» RAL</option>
+              <option>Эмаль ХВ / АК / спецсостав под ТЗ</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="required" for="ral_color">Цвет / RAL</label>
+            <input id="ral_color" name="ral_color" type="text" required placeholder="Например: RAL 7016, красно-коричневая, серая" />
+          </div>
+          <div class="field">
+            <label class="required" for="drying_time">Требование к скорости сушки</label>
+            <select id="drying_time" name="drying_time" required>
+              <option value="">Выберите вариант</option>
+              <option>30–40 минут</option>
+              <option>1 час</option>
+              <option>1–2 часа</option>
+              <option>Не критично</option>
+              <option>По техническому заданию</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="finish_type">Тип финиша</label>
+            <select id="finish_type" name="finish_type">
+              <option>Не важно</option>
+              <option>Матовый</option>
+              <option>Полуглянцевый</option>
+              <option>По ТЗ</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="required" for="application_method">Способ нанесения</label>
+            <select id="application_method" name="application_method" required>
+              <option value="">Выберите вариант</option>
+              <option>Кисть</option>
+              <option>Валик</option>
+              <option>Пневмораспыление</option>
+              <option>Безвоздушное распыление</option>
+              <option>Другое</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="layers">Количество слоев / расход</label>
+            <input id="layers" name="layers" type="text" placeholder="Например: 1 слой, 2 слоя, 80 мкм, по ТЗ" />
+          </div>
+        </div>
+
+        <div class="section-title">4. Объем заказа, документы и доставка</div>
+        <div class="grid">
+          <div class="field">
+            <label class="required" for="order_weight">Объем партии, кг</label>
+            <input id="order_weight" name="order_weight" type="number" required min="0.1" step="0.1" placeholder="Например: 20" />
+          </div>
+          <div class="field">
+            <label class="required" for="packaging">Тип тары</label>
+            <select id="packaging" name="packaging" required>
+              <option value="">Выберите тару</option>
+              <option>1 кг</option>
+              <option>5 кг</option>
+              <option>10 кг</option>
+              <option>20 кг</option>
+              <option>Согласовать</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="frequency">Периодичность закупки</label>
+            <select id="frequency" name="frequency">
+              <option>Разово</option>
+              <option>Ежемесячно</option>
+              <option>Сезонно</option>
+              <option>Рамочный договор</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sample">Нужен образец / выкрас</label>
+            <select id="sample" name="sample">
+              <option>Нет</option>
+              <option>Да, образец</option>
+              <option>Да, выкрас</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="required" for="delivery_method">Способ доставки</label>
+            <select id="delivery_method" name="delivery_method" required>
+              <option value="">Выберите способ</option>
+              <option>СДЭК</option>
+              <option>ПЭК</option>
+              <option>Другая транспортная компания</option>
+              <option>Самовывоз</option>
+              <option>Транспорт поставщика</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="required" for="delivery_address">Адрес доставки / ПВЗ / терминал</label>
+            <input id="delivery_address" name="delivery_address" type="text" required placeholder="Адрес, ПВЗ СДЭК или терминал ПЭК" />
+          </div>
+          <div class="field full">
+            <label class="required">Какие документы нужны</label>
+            <div class="checkbox-grid">
+              <label class="check"><input type="checkbox" name="documents" value="КП" checked /> КП</label>
+              <label class="check"><input type="checkbox" name="documents" value="Счет" checked /> Счет</label>
+              <label class="check"><input type="checkbox" name="documents" value="УПД" /> УПД</label>
+              <label class="check"><input type="checkbox" name="documents" value="Паспорт качества" /> Паспорт качества</label>
+              <label class="check"><input type="checkbox" name="documents" value="Паспорт безопасности" /> Паспорт безопасности</label>
+              <label class="check"><input type="checkbox" name="documents" value="Договор поставки" /> Договор поставки</label>
+            </div>
+          </div>
+          <div class="field full">
+            <label for="comment">Комментарий / техническое задание</label>
+            <textarea id="comment" name="comment" placeholder="Укажите объект, требуемые сроки, условия хранения, дополнительные требования к покрытию, бюджет или ссылку на ТЗ"></textarea>
+          </div>
+        </div>
+
+        <div class="note">
+          Важно: доставка ЛКМ через СДЭК/ПЭК рассчитывается предварительно. Перед отгрузкой менеджер проверяет состав, паспорт безопасности, герметичность тары, упаковку и допустимость перевозки выбранного материала.
+        </div>
+
+        <label class="privacy">
+          <input type="checkbox" id="privacy" name="privacy" required />
+          <span>Я согласен на обработку персональных данных и передачу заявки менеджеру ООО «Кредо-2» для подготовки коммерческого предложения.</span>
+        </label>
+
+        <div class="actions">
+          <button class="primary" type="submit">Отправить заявку</button>
+          <button class="secondary" type="button" id="previewButton">Показать текст заявки</button>
+          <a class="btn-link" href="tel:+79109454921">Позвонить</a>
+        </div>
+
+        <div id="requestSummary" class="summary"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const WEBHOOK_URL = "";
+    const MANAGER_EMAIL = "kredo-2@list.ru";
+
+    function collectFormData(form) {
+      const data = new FormData(form);
+      const docs = Array.from(form.querySelectorAll('input[name="documents"]:checked')).map(el => el.value).join(", ");
+      const result = {};
+      for (const [key, value] of data.entries()) {
+        if (key !== "documents") result[key] = value;
+      }
+      result.documents = docs;
+      return result;
+    }
+
+    function buildMessage(data) {
+      return [
+        "Опросный лист для заказа ЛКМ — ООО «Кредо-2»",
+        "",
+        "1. Контакты",
+        "Компания: " + (data.company || ""),
+        "ИНН/КПП: " + (data.inn || ""),
+        "Контактное лицо: " + (data.contact_name || ""),
+        "Телефон: " + (data.phone || ""),
+        "E-mail: " + (data.email || ""),
+        "Регион: " + (data.region || ""),
+        "",
+        "2. Производство",
+        "Сегмент: " + (data.segment || ""),
+        "Материал изделия: " + (data.metal_type || ""),
+        "Изделия: " + (data.products_to_paint || ""),
+        "Подготовка поверхности: " + (data.surface_preparation || ""),
+        "Условия эксплуатации: " + (data.environment || ""),
+        "",
+        "3. Продукт",
+        "Предпочтительный ЛКМ: " + (data.preferred_product || ""),
+        "Цвет / RAL: " + (data.ral_color || ""),
+        "Скорость сушки: " + (data.drying_time || ""),
+        "Финиш: " + (data.finish_type || ""),
+        "Способ нанесения: " + (data.application_method || ""),
+        "Слои / расход: " + (data.layers || ""),
+        "",
+        "4. Заказ и логистика",
+        "Объем, кг: " + (data.order_weight || ""),
+        "Тара: " + (data.packaging || ""),
+        "Периодичность: " + (data.frequency || ""),
+        "Образец / выкрас: " + (data.sample || ""),
+        "Доставка: " + (data.delivery_method || ""),
+        "Адрес / ПВЗ / терминал: " + (data.delivery_address || ""),
+        "Документы: " + (data.documents || ""),
+        "",
+        "Комментарий / ТЗ:",
+        data.comment || "",
+        "",
+        "Источник заявки: " + (data.source || "site")
+      ].join("\n");
+    }
+
+    function showSummary(message) {
+      const box = document.getElementById("requestSummary");
+      box.textContent = message;
+      box.style.display = "block";
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    document.getElementById("previewButton").addEventListener("click", function () {
+      const form = document.getElementById("lkmOrderForm");
+      const data = collectFormData(form);
+      showSummary(buildMessage(data));
+    });
+
+    document.getElementById("lkmOrderForm").addEventListener("submit", async function (event) {
+      event.preventDefault();
+      if (!this.checkValidity()) {
+        this.reportValidity();
+        return;
+      }
+
+      const data = collectFormData(this);
+      const message = buildMessage(data);
+
+      if (WEBHOOK_URL) {
+        try {
+          const response = await fetch(WEBHOOK_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ ...data, message })
+          });
+          if (!response.ok) throw new Error("Webhook error");
+          showSummary("Заявка отправлена. Менеджер свяжется с вами для подтверждения продукта, упаковки и доставки.\n\n" + message);
+          this.reset();
+          return;
+        } catch (error) {
+          showSummary("Не удалось отправить через webhook. Ниже текст заявки для копирования:\n\n" + message);
+          return;
+        }
+      }
+
+      const subject = encodeURIComponent("Заявка на ЛКМ с сайта — " + (data.company || "новый клиент"));
+      const body = encodeURIComponent(message);
+      window.location.href = "mailto:" + MANAGER_EMAIL + "?subject=" + subject + "&body=" + body;
+      showSummary("Открылось почтовое приложение. Если письмо не открылось, скопируйте текст ниже и отправьте на " + MANAGER_EMAIL + ":\n\n" + message);
+    });
+  </script>
+</body>
+</html>
